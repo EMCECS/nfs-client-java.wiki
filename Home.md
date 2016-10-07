@@ -1,1 +1,3 @@
-Welcome to the nfs-client-java wiki!
+Welcome to the nfs-client-java wiki! If you're looking for a pure Java NFS client, or want to contribute to one, you're at the right place. This is a pure Java version, with no native code, so all NFS operations are handled through RPC calls, and the file system does not need to be mounted anywhere. If all you want is the executable, it's published in maven central, you can find the latest version at [The Central Repository Search Engine](http://search.maven.org/#artifactdetails%7Ccom.emc.ecs%7Cnfsclient%7C1.0.0-rc.1%7Cjar).
+ 
+The initial version supports NFSv3 ([RFC 1813](https://tools.ietf.org/html/rfc1813)), but we plan to extend this to support other NFS versions as needed. We plan to use it in ecs-sync, but you're welcome to use it anywhere else you might want. It's licensed under [Apache Version 2](https://github.com/EMCECS/nfs-client-java/blob/master/LICENSE.txt).
