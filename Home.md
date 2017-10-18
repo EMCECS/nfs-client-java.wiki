@@ -5,7 +5,7 @@ The initial version supports NFSv3 ([RFC 1813](https://tools.ietf.org/html/rfc18
 How to import into eclipse and IDEA
 ---
 
-To import the code into eclipse or IDEA, you will need to create a `gradle.properties` file in the folder `~/.gradle`. This file will need to define the following values.
+To import the code into eclipse or IDEA, you will need to create a `gradle.properties` file in the folder `~/.gradle`, and make sure it defines the following values.
 
     # path to Java 6 jre/lib (if installed)
     #java6Lib=
