@@ -2,6 +2,11 @@ Welcome to the nfs-client-java wiki! If you're looking for a pure Java NFS clien
  
 The initial version supports NFSv3 ([RFC 1813](https://tools.ietf.org/html/rfc1813)), but we plan to extend this to support other NFS versions as needed. We use it in [ecs-sync](https://github.com/EMCECS/ecs-sync), but you're welcome to use it anywhere else you might want. It's licensed under [Apache Version 2.0](https://github.com/EMCECS/nfs-client-java/blob/master/LICENSE.txt).
 
+Handling secure NFS servers that require a privileged client port (below 1024)
+---
+
+The nfs client library will handle secure mounts automatically, but that is possible only if the client is run as root. In this case, the client will detect that the server requires a privileged client port (one below 1024), and will automatically find and use one if that is possible. If the client is not running as root, though, the operating system will not let the client use a privileged port, and so it will fail to mount the secure NFS server.
+
 How to import into eclipse and IDEA
 ---
 
@@ -17,4 +22,3 @@ To import the code into eclipse or IDEA, you will need to create a `gradle.prope
     # Located on the signing server. KeyId can be found using gpg --list-keys
     signingKeyId=
     signingSecretKeyRingFile=
-
