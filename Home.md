@@ -7,6 +7,8 @@ Handling secure NFS servers that require a privileged client port (below 1024)
 
 The nfs client library will handle secure mounts automatically, but that is possible only if the client is run as root. In this case, the client will detect that the server requires a privileged client port (one below 1024), and will automatically find and use one if that is possible. If the client is not running as root, though, the operating system will not let the client use a privileged port, and so it will fail to mount the secure NFS server.
 
+To do this, the user running the application on the client machine that calls the nfs client must have root privileges. If that user has root privileges, the client machine will let the NFS client use a privileged port on the client machine. If that user does not have root privileges, the client will be unable to use a privileged port on the client machine, and the mount will fail. To test, you can try running a command as that user, to mount the secure NFS server files on the client machine. If that user cannot use a privileged port, then that mount command will also fail.
+
 How to import into eclipse and IDEA
 ---
 
